@@ -6,8 +6,8 @@ description: >
   URLs, versions, concurrency, retries, caching, security, any mechanism with its own name), and
   whenever existing internal code, installed dependencies or mature OSS repositories could
   prevent reinvention or explain a failure. Covers local repo and history discovery, root-cause
-  tracing, library and repository vetting, and comparative research. Skip for code whose cases
-  this repo defines, trivial edits, and syntax or concept questions.
+  tracing, package registry search, library and repository vetting, and comparative research.
+  Skip for code whose cases this repo defines, trivial edits, and syntax or concept questions.
 ---
 
 # Search-driven development
@@ -74,8 +74,10 @@ Stop at the first level that fits; a (d) unit always reaches step 5.
 3. Installed packages: read the installed source in the interpreter that runs the code
    (`python -c "import x; print(x.__file__, x.__version__)"`). API signatures come from the
    installed version, not from `main` or the docs site.
-4. Package registry: version, licence, last release (`https://pypi.org/pypi/<name>/json`).
-   Versions and maintenance status come from the registry or the repo, never from memory.
+4. Package registries: discover packages by capability or name, narrow by ecosystem and name
+   prefix, then verify exact releases and inspect published artifacts as needed
+   ([registry API quick reference](references/registries.md)). For code symbols or test
+   patterns, use GitHub or web search instead: registries index packages, not source code.
 5. GitHub: `gh search code '<primitive> <failure>' --language python`,
    `gh search issues '<error text>' --state closed --repo <owner/repo>`, `gh search repos`,
    `gh search prs`; read source and tests at a tag
