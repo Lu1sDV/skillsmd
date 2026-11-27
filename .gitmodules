@@ -16,3 +16,7 @@
 	path = modern-web-guidance
 	url = https://github.com/GoogleChrome/modern-web-guidance.git
 	branch = main
+[submodule "google-colab-cli"]
+	path = google-colab-cli
+	url = https://github.com/googlecolab/google-colab-cli.git
+	branch = main
