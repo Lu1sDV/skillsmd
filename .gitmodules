@@ -20,3 +20,6 @@
 	path = google-colab-cli
 	url = https://github.com/googlecolab/google-colab-cli.git
 	branch = main
+[submodule "kaggle-skill"]
+	path = kaggle-skill
+	url = https://github.com/shepsci/kaggle-skill.git
