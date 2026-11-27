@@ -21,6 +21,7 @@ snapshots retain their original layout and attribution.
 | [anthropics-skills](anthropics-skills/) — includes [webapp-testing](anthropics-skills/skills/webapp-testing/SKILL.md) | [anthropics/skills](https://github.com/anthropics/skills) | Per skill; [webapp-testing](anthropics-skills/skills/webapp-testing/LICENSE.txt) is Apache-2.0, copyright retained by upstream |
 | [vibe-skills](vibe-skills/) — includes [citation-management](vibe-skills/bundled/skills/citation-management/SKILL.md) | [foryourhealth111-pixel/Vibe-Skills](https://github.com/foryourhealth111-pixel/Vibe-Skills) | [Apache-2.0](vibe-skills/LICENSE) repository license, copyright retained by upstream; `citation-management` declares MIT in its frontmatter |
 | [modern-web-guidance](modern-web-guidance/) — includes [modern-web-guidance](modern-web-guidance/skills/modern-web-guidance/SKILL.md) | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | [Apache-2.0](modern-web-guidance/LICENSE), copyright retained by upstream |
+| [google-colab-cli](google-colab-cli/) — vendored as [colab-operator](colab-operator/) | [googlecolab/google-colab-cli](https://github.com/googlecolab/google-colab-cli) | [Apache-2.0](colab-operator/LICENSE), copyright retained by upstream |
 
 These collections are maintained upstream, not authored by this repository. Git always records each submodule at a specific commit; `obsidian-skills`, `anthropics-skills`, and `modern-web-guidance` also track upstream `main` for explicit updates.
 
@@ -38,6 +39,17 @@ git submodule update --init --remote obsidian-skills anthropics-skills modern-we
 
 Commit the updated submodule pointer to share that version. Ordinary submodule initialization uses the recorded commit, not the latest branch tip.
 
+### Vendored submodule skills
+
+`npx skills add` shallow-clones this repository without submodules, so skills inside a submodule are invisible to it. `scripts/sync-submodule-skills.sh` copies selected submodule skills (plus the upstream `LICENSE`) into tracked directories; add new ones to its `SKILLS` list.
+
+- **Weekly:** `.github/workflows/sync-submodule-skills.yml` bumps all submodules to upstream, re-syncs the copies, and opens a PR (also runnable via *Actions → Run workflow*).
+- **On commit:** `.githooks/pre-commit` fails if a tracked copy differs from its checked-out submodule. Git never installs hooks from a clone, so enable it once per clone:
+
+```bash
+git config core.hooksPath .githooks
+```
+
 ## Skills
 
 | Skill | Description |
@@ -46,6 +58,7 @@ Commit the updated submodule pointer to share that version. Ordinary submodule i
 | [architect-greenfield-codebase](architect-greenfield-codebase/) | Greenfield architecture scaled by consequence tiers T0-T2 — reversibility classes, ADR-lite, gates, stack/data/policy decisions, validation, repo foundations and a walking skeleton |
 | [citation-management](vibe-skills/bundled/skills/citation-management/) | Upstream skill via `vibe-skills` — resolve DOI/PMID/arXiv IDs to BibTeX, validate metadata, deduplicate references, and format citations for scientific writing |
 | [codeql](codeql/) | CodeQL security analysis — interprocedural taint tracking, database build, data extensions, SARIF processing across 10 languages |
+| [colab-operator](colab-operator/) | Upstream skill vendored from `google-colab-cli` — operate Google Colab GPU/TPU sessions via the `colab` CLI: run code, sync files, export notebooks |
 | [cook](cook/) | Composable agent orchestration — review loops, repeat passes, parallel races, vs comparisons, ralph task-list progression |
 | [ctfd](ctfd/) | Develop, debug, deploy CTFd platform — plugins, themes, Docker stack, testing |
 | [debate](debate/) | Bounded multi-agent debate for contested 2–4 position decisions — pinned debaters, steelman swap, judge synthesis |

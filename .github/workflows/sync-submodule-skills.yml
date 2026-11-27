@@ -1,0 +1,33 @@
+name: Sync Submodule Skills
+
+# Bumps every submodule to its upstream branch tip, refreshes the tracked skill
+# copies, and opens a PR for review. Nothing lands on main without a merge.
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - name: Bump submodules to upstream
+        run: git submodule update --init --remote
+      - name: Refresh tracked skill copies
+        run: scripts/sync-submodule-skills.sh
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: bot/sync-submodule-skills
+          delete-branch: true
+          commit-message: Bump submodules and sync vendored skills
+          title: Bump submodules and sync vendored skills
+          body: |
+            Automated by `.github/workflows/sync-submodule-skills.yml`.
+            Review upstream changes in the submodule bumps and vendored skill diffs before merging.
