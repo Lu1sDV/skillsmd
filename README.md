@@ -41,14 +41,28 @@ Commit the updated submodule pointer to share that version. Ordinary submodule i
 
 ### Vendored submodule skills
 
-`npx skills add` shallow-clones this repository without submodules, so skills inside a submodule are invisible to it. `scripts/sync-submodule-skills.sh` copies selected submodule skills (plus the upstream `LICENSE`) into tracked directories; add new ones to its `SKILLS` list.
+`npx skills add` shallow-clones this repository without submodules, so skills inside a submodule are invisible to it. `scripts/sync-submodule-skills.sh` copies selected submodule skills (plus the upstream `LICENSE`) into tracked directories at the repository root.
 
-- **Weekly:** `.github/workflows/sync-submodule-skills.yml` bumps all submodules to upstream, re-syncs the copies, and opens a PR (also runnable via *Actions → Run workflow*).
-- **On commit:** `.githooks/pre-commit` fails if a tracked copy differs from its checked-out submodule. Git never installs hooks from a clone, so enable it once per clone:
+Hooks live in the versioned [`.githooks/`](.githooks/) directory. `.githooks/pre-commit` runs `scripts/sync-submodule-skills.sh --check` and blocks a commit when a tracked copy differs from its checked-out submodule.
+
+**One-time setup per clone** (Git never installs hooks from a clone):
 
 ```bash
+git submodule update --init --recursive
 git config core.hooksPath .githooks
 ```
+
+**Vendor a new submodule skill:**
+
+1. Add the submodule: `git submodule add -b main <url> <submodule>`.
+2. Append `"<submodule> <skill-dir-inside-submodule> <destination>"` to the `SKILLS` list in `scripts/sync-submodule-skills.sh`; the submodule must have a root `LICENSE`.
+3. Run `scripts/sync-submodule-skills.sh`.
+4. Add rows to the submodule and skill tables above and below, then `git add` the submodule, the script, the destination directory and `README.md`, and commit.
+
+**Update vendored skills:**
+
+- **Automatic:** `.github/workflows/sync-submodule-skills.yml` runs weekly (or via *Actions → Sync Submodule Skills → Run workflow*), bumps every submodule to upstream, re-syncs the copies and opens a PR. It requires *Settings → Actions → General → Allow GitHub Actions to create and approve pull requests*.
+- **Manual:** `git submodule update --init --remote <submodule> && scripts/sync-submodule-skills.sh`, then commit the submodule pointer and the destination directory together.
 
 ## Skills
 
