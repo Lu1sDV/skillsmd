@@ -36,6 +36,9 @@ scouts share no context with the orchestrator or each other.
    third-party documentation sites are readable by the available fetch tool (some sit behind
    bot checks and need a rendered-browser fallback), free space in the scratch directory.
 4. Record the owner's seed list, if any (the "core list"), with current canonical names.
+5. Record the target stack: the language(s), runtime and platform of the project the index
+   serves. Index scouts need it to tell Adopt (usable as-is) from Port (translate) from
+   Borrow (reimplement), and probe writers need it for the cross-language probe.
 
 ## Phase 1: problem council
 
@@ -62,8 +65,10 @@ Goal: a search frame that adds dimensions instead of repeating the owner's seed 
 - Rules: a candidate is absent from the covered and core lists; verify with the forge API
   (stars, SPDX licence, last push, archived, fork, language) and by reading the README plus
   one source file; reject toys, forks, archived and unmaintained repositories (no push in
-  18 months) unless historically important; state in one sentence what it has that the core
-  list and earlier surveys lack; give a start path and an evidence column.
+  18 months) unless historically important; do not reject by language: a repository in any
+  language qualifies when its logic, invariants or tests transfer; state in one sentence
+  what it has that the core list and earlier surveys lack; give a start path and an
+  evidence column.
 - Output: a table (repo, stars, licence, language, last push, problem IDs, unique feature,
   start path, evidence); target 15–25 rows per scout.
 - Search APIs are rate-limited and parallel scouts exhaust them within minutes. Scouts then
@@ -105,10 +110,10 @@ Goal: a search frame that adds dimensions instead of repeating the owner's seed 
 
 ## Phase 4: index scouts (parallel)
 
-The shared brief supplies: the spec path, per-repository inputs (candidate notes as leads,
-capture as orientation, the source), and task rules. Each task brief supplies the shard
-number, the repository list and any scope restriction (for example "only the sandbox
-crate", "only the permission module").
+The shared brief supplies: the spec path, the target stack (Phase 0), per-repository inputs
+(candidate notes as leads, capture as orientation, the source), and task rules. Each task
+brief supplies the shard number, the repository list and any scope restriction (for example
+"only the sandbox crate", "only the permission module").
 
 Rules that held:
 - Candidate notes and captures are leads; claims are re-verified in code. A mechanism that
@@ -163,6 +168,9 @@ Probe set of about 20, covering the cases `SKILL.md` step 7 requires:
 - edge-case or invariant questions;
 - "which mistakes should we avoid" questions;
 - testing and practices questions;
+- tasks whose best source is in a language other than the target stack, where only logic,
+  invariants or tests apply (probes state the target stack; the tester still sees only the
+  index);
 - near-miss tasks that must yield NONE or a clearly partial answer (about three).
 
 Write each probe so it joins two or more requirements; single-keyword probes only test

@@ -19,6 +19,13 @@ three jobs:
 
 An entry is neither documentation nor evidence. The agent verifies everything in the source.
 
+Repositories qualify by the problem they solve, not by language. A repository in another
+language is borrowed from the same way: its logic, invariants and tests carry over even
+when its code does not. Language and stack are stated in paragraph 1 and never decide
+whether an entry is written. Adopt and Port are judged against the target stack, the stack
+of the project the index serves; the person building the index supplies it, and without
+it paragraph 4 names only Borrow items.
+
 ## Format
 One entry per repository: the name in bold, then five paragraphs, about 250–400 words,
 always in this order.
@@ -32,10 +39,17 @@ always in this order.
    preserved, state transitions, failure modes. Add the names the same problem has in
    neighbouring domains. Searches by structure match on this paragraph.
 4. **What studying it gives you.** The 2–4 most notable items that are true of this repo:
-   - Adopt: code or packages usable as-is, with path and dependencies.
-   - Borrow: designs or algorithms worth porting when the code itself doesn't fit.
+   - Adopt: code or packages usable as-is in the target language, with path and
+     dependencies.
+   - Borrow: logic, algorithms, invariants and designs to reimplement, including from
+     repositories in other languages. Tests count: a test suite, property test or fixture
+     set that can be translated or reused as a specification.
+   - Port: a larger body of code worth translating rather than rewriting (a module, parser,
+     state machine, codec); note its size, the language features it leans on that the target
+     lacks, and whether its tests port with it.
    - Invariants and edge cases it handles that a first attempt would miss.
-   - Lessons paid for: bugs it fixed, approaches it tried and abandoned.
+   - Lessons paid for: bugs it fixed, approaches it tried and abandoned, taken from issues
+     and pull requests as well as commits.
    - Practices: testing strategy, error handling, concurrency patterns, conventions.
    - Weaknesses: what it gets wrong or leaves out, and when that matters.
    - Decisions: deliberate trade-offs and why they were made.
@@ -52,7 +66,8 @@ always in this order.
   visible in the code or reported in an issue.
 - Leave out anything the agent can find with one search: file trees, module lists, feature
   lists, setup steps, commit IDs, lists of test files.
-- Give paths only for starting points and adoptable parts, in backticks.
+- Give paths only for starting points, and adoptable, portable or reusable-test parts, in
+  backticks.
 - Keep the paragraph order and the length similar across entries.
 - Entries that share a mechanism must differ in paragraphs 2 and 5. If a reader cannot
   choose between two entries from those paragraphs, rewrite them.
@@ -64,14 +79,17 @@ always in this order.
 3. **Structure:** name the resource, the invariant and the failure modes; collect the
    neighbouring-domain names for the same mechanism.
 4. **What it gives:**
-   - bugs and lessons: fix commits and issues (`git log --grep=fix -- <path>`);
+   - bugs and lessons: fix commits, issues and pull requests (`git log --grep=fix -- <path>`);
+     the same sources apply in every language;
    - invariants and practices: the tests, which show what the authors felt they had to
-     pin down;
+     pin down; note which tests are language-independent (input/output tables, property
+     checks, golden files) and so reusable across languages;
    - decisions and rejected alternatives: ADRs, design docs, PR discussions;
    - weaknesses: open issues, and reading the code for hidden assumptions, missing
      failure handling, races, unbounded work, and complexity that adds nothing;
-   - adoptable parts: modules with few imports and their own tests; check their full
-     dependency closure.
+   - adoptable and portable parts: modules with few imports and their own tests; check their
+     full dependency closure. In another language, size the port and check whether the tests
+     can be carried over.
 5. **Limits:** read the assumptions from the code (global state, single process, platform,
    workload). Note dependencies, services, persistent state, license, and release and
    maintenance history.
@@ -80,6 +98,8 @@ always in this order.
    check that it opens the right repositories and skips the rest. Cover:
    - a task the repository solves as a whole;
    - a task that needs only one of its parts;
+   - a task whose best source is in a different language from the target stack, where only
+     logic, invariants or tests apply;
    - an edge-case or invariant question;
    - a "what mistakes should we avoid" question;
    - a testing or practices question;
